@@ -1,0 +1,4 @@
+github.com/smartwalle/dotenv v0.0.3 h1:9lXq0cJPaE++RPRI7I3P2NS8hRTRdR5kYgvtAc1YScE=
+github.com/smartwalle/dotenv v0.0.3/go.mod h1:INASjIQnI0WoznQxUPijuWUC2E4lMQGEcYgJwvt4Ysg=
+github.com/smartwalle/reuse v0.0.1 h1:jlvwfglBVz6fpGPcZAkLGr692Z/COv5S2gP1bf5hwoQ=
+github.com/smartwalle/reuse v0.0.1/go.mod h1:qjoNmDZSxfSHvTEi+PNF0UciKVBLvkHGZpvBFvN9xuE=
