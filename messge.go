@@ -3,13 +3,10 @@ package mailkit
 import (
 	"bufio"
 	"bytes"
-	"crypto/rand"
 	"encoding/base64"
 	"errors"
 	"fmt"
 	"io"
-	"math"
-	"math/big"
 	"mime"
 	"mime/multipart"
 	"mime/quotedprintable"
@@ -20,6 +17,7 @@ import (
 	"strings"
 	"time"
 	"unicode"
+	"uuid"
 )
 
 const (
@@ -370,11 +368,7 @@ func (m *Message) msgHeaders() (textproto.MIMEHeader, error) {
 		}
 	}
 	if _, ok := header["Message-Id"]; !ok {
-		messageID, err := generateMessageID()
-		if err != nil {
-			return nil, err
-		}
-		header.Set("Message-Id", messageID)
+		header.Set("Message-Id", generateMessageID())
 	}
 	// Date 和 From 是必需的头。
 	if _, ok := header["From"]; !ok {
@@ -677,28 +671,12 @@ func headerToBytes(dst io.Writer, header textproto.MIMEHeader) {
 	}
 }
 
-var maxBigInt = big.NewInt(math.MaxInt64)
-
-// generateMessageID 生成并返回一个符合 RFC 2822 的 Message-ID 字符串，例如：
-// <1444789264909237300.3464.1819418242800517193@DESKTOP01>
-//
-// Message-ID 由以下参数生成：
-// - 距离 Epoch 纪元的纳秒数
-// - 调用方的进程 PID
-// - 一个密码学随机的 int64
-// - 发送方主机名
-func generateMessageID() (string, error) {
-	now := time.Now().UnixNano()
-	pid := os.Getpid()
-	randomInt, err := rand.Int(rand.Reader, maxBigInt)
-	if err != nil {
-		return "", err
-	}
+// generateMessageID 生成并返回一个符合 RFC 2822 的 Message-ID 字符串：<UUID@hostname>。
+func generateMessageID() string {
 	hostname, err := os.Hostname()
 	// 获取主机名失败时回退使用 localhost
 	if err != nil {
 		hostname = "localhost.localdomain"
 	}
-	msgID := fmt.Sprintf("<%d.%d.%d@%s>", now, pid, randomInt, hostname)
-	return msgID, nil
+	return fmt.Sprintf("<%s@%s>", uuid.New().String(), hostname)
 }

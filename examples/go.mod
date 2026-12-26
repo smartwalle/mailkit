@@ -1,6 +1,6 @@
 module github.com/smartwalle/mailkit/examples
 
-go 1.18
+go 1.27
 
 require github.com/smartwalle/mailkit v0.0.0
 
